@@ -6,7 +6,19 @@
 
 macOS 13 이상에서 Homebrew와 Swift 5.9 이상을 제공하는 개발 도구가 필요합니다. 비공개 GitHub 저장소에 HTTPS로 접근할 수 있는 환경에서 실행하세요.
 
+비공개 소스를 내려받으려면 [Homebrew의 Git 인증 안내](https://docs.brew.sh/FAQ#how-do-i-authenticate-private-git-source-downloads)에 따라 GitHub CLI로 인증하세요. GitHub CLI가 없으면 `brew install gh`로 설치하세요. 이미 로그인되어 있으면 로그인 단계는 건너뜁니다. `setup-git`은 GitHub.com에 대한 Git 인증 도우미를 설정합니다.
+
 ```sh
+gh auth status --hostname github.com
+gh auth login --hostname github.com --git-protocol https
+gh auth setup-git --hostname github.com
+```
+
+설치 시 이 패키지만 신뢰하도록 지정합니다. 구버전 Homebrew에서 `brew trust`를 지원하지 않으면 해당 줄을 생략하세요.
+
+```sh
+brew tap sincerityhun/tap
+brew trust --formula sincerityhun/tap/kvpn-bar
 brew install sincerityhun/tap/kvpn-bar
 kvpn-bar menu
 ```
