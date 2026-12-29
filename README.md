@@ -1,36 +1,22 @@
 # SincerityHun Homebrew Tap
 
-비공개 [KVPN Bar](https://github.com/SincerityHun/kvpn-bar) 설치용 저장소입니다. 이 저장소와 앱 저장소 두 곳의 읽기 권한이 필요합니다.
+## KVPN Bar
 
-## 설치하기
-
-macOS 13 이상에서 Homebrew와 Swift 5.9 이상을 제공하는 개발 도구가 필요합니다. 비공개 GitHub 저장소에 HTTPS로 접근할 수 있는 환경에서 실행하세요.
-
-비공개 소스를 내려받으려면 [Homebrew의 Git 인증 안내](https://docs.brew.sh/FAQ#how-do-i-authenticate-private-git-source-downloads)에 따라 GitHub CLI로 인증하세요. GitHub CLI가 없으면 `brew install gh`로 설치하세요. 이미 로그인되어 있으면 로그인 단계는 건너뜁니다. `setup-git`은 GitHub.com에 대한 Git 인증 도우미를 설정합니다.
+macOS 메뉴바에서 KAIST VPN 연결 상태, 송수신량, 예상 만료 시각을 확인하는 비공식 앱입니다.
 
 ```sh
-gh auth status --hostname github.com
-gh auth login --hostname github.com --git-protocol https
-gh auth setup-git --hostname github.com
-```
-
-설치 시 이 패키지만 신뢰하도록 지정합니다. 구버전 Homebrew에서 `brew trust`를 지원하지 않으면 해당 줄을 생략하세요.
-
-```sh
-brew tap sincerityhun/tap
-brew trust --formula sincerityhun/tap/kvpn-bar
 brew install sincerityhun/tap/kvpn-bar
-kvpn-bar menu
 ```
 
-Homebrew가 Mac에서 앱을 빌드합니다. OpenConnect, tmux, Python 3.13 및 [kaist-openconnect](https://github.com/predict-woo/kaist-openconnect) 클라이언트가 설치됩니다. 원본 클라이언트의 MIT 라이선스는 앱 리소스에 포함됩니다. 기존 `kvpn` 명령은 바꾸지 않습니다.
+macOS 13 이상, [Homebrew](https://brew.sh/), Swift 5.9 이상을 지원하는 Xcode 또는 Command Line Tools가 필요합니다. Homebrew가 OpenConnect, tmux, Python 3.13과 [kaist-openconnect](https://github.com/predict-woo/kaist-openconnect)를 설치하고 앱을 빌드합니다. 기존 `kvpn` 명령과 설정은 유지됩니다.
 
-## 확인 및 관리
+설치 후 터미널에서 `kvpn-bar menu`를 실행하세요. 상태 창에서 **KAIST VPN 연결**을 누르고 터미널 안내에 따라 인증하면 됩니다.
 
-```sh
-kvpn-bar --version
-kvpn-bar status
-brew test sincerityhun/tap/kvpn-bar
-```
+[![KVPN Bar의 연결 상태와 만료 알림 설정 화면 예시](https://raw.githubusercontent.com/SincerityHun/kvpn-bar/main/docs/kvpn-bar.png)](https://github.com/SincerityHun/kvpn-bar)
 
-업데이트는 앱을 종료하고 `brew update` 후 `brew upgrade sincerityhun/tap/kvpn-bar`를 실행하세요. 삭제는 연결과 앱을 종료한 뒤 `brew uninstall kvpn-bar`를 실행하세요.
+[앱 사용법과 터미널 명령 보기](https://github.com/SincerityHun/kvpn-bar#readme)
+
+## 업데이트 및 삭제
+
+- 업데이트하려면 앱을 종료하고 `brew update` 후 `brew upgrade sincerityhun/tap/kvpn-bar`를 실행하세요.
+- 삭제하려면 관리 중인 연결을 종료하고 로그인 시 자동 실행을 끈 뒤 앱을 종료하고 `brew uninstall kvpn-bar`를 실행하세요.
